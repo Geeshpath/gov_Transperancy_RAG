@@ -1,0 +1,17 @@
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
+# E501: line length handled by formatter, not a lint gate.
+# B008: `Depends(...)` in a default argument is the required FastAPI DI idiom.
+# UP042: SQLAlchemy's Enum type wants a plain (str, Enum) mixin, not StrEnum.
+ignore = ["E501", "B008", "UP042"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["F401"]
+"app/providers/embedding/local_sentence_transformers.py" = ["I001"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

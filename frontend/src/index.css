@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+  }
+  ::selection {
+    @apply bg-accent-500/30;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-ink-900 border border-ink-700 rounded-lg;
+  }
+  .citation-chip {
+    @apply inline-flex items-center justify-center text-xs font-mono px-1.5 py-0.5 rounded
+           bg-accent-500/15 text-accent-500 border border-accent-500/30 cursor-pointer
+           hover:bg-accent-500/25 transition-colors;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #2d3748 transparent;
+  }
+}
